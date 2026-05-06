@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Bước 2 - Thông tin gian hàng</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f7f6; padding: 50px; }
+        .form-container { max-width: 500px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .step-indicator { margin-bottom: 20px; font-weight: bold; color: #3498db; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .btn-group { display: flex; justify-content: space-between; margin-top: 20px; }
+        .btn-back { background: #95a5a6; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; }
+        button { background: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="step-indicator">Bước 2/3: Thông tin gian hàng</div>
+        <form th:action="@{/shop-register/step2}" th:object="${shopRegistration}" method="post">
+            <label>Tên gian hàng:</label>
+            <input type="text" th:field="*{shopName}" required />
+            
+            <label>Địa chỉ:</label>
+            <input type="text" th:field="*{shopAddress}" required />
+            
+            <label>Lĩnh vực kinh doanh:</label>
+            <input type="text" th:field="*{businessType}" required />
+            
+            <div class="btn-group">
+                <a th:href="@{/shop-register/step1}" class="btn-back">← Quay lại</a>
+                <button type="submit">Tiếp theo →</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

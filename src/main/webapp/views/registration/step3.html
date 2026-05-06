@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Bước 3 - Xác nhận</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f7f6; padding: 50px; }
+        .form-container { max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .step-indicator { margin-bottom: 20px; font-weight: bold; color: #e67e22; }
+        .info-group { margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .info-label { font-weight: bold; color: #7f8c8d; width: 150px; display: inline-block; }
+        .btn-group { display: flex; justify-content: space-between; margin-top: 20px; }
+        .btn-back { background: #95a5a6; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; }
+        button { background: #27ae60; color: white; border: none; padding: 10px 30px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="step-indicator">Bước 3/3: Xác nhận thông tin</div>
+        
+        <h3>1. Thông tin cá nhân</h3>
+        <div class="info-group">
+            <p><span class="info-label">Họ và tên:</span> <span th:text="${shopRegistration.fullName}"></span></p>
+            <p><span class="info-label">Email:</span> <span th:text="${shopRegistration.email}"></span></p>
+            <p><span class="info-label">SĐT:</span> <span th:text="${shopRegistration.phone}"></span></p>
+        </div>
+
+        <h3>2. Thông tin gian hàng</h3>
+        <div class="info-group">
+            <p><span class="info-label">Tên Shop:</span> <span th:text="${shopRegistration.shopName}"></span></p>
+            <p><span class="info-label">Địa chỉ:</span> <span th:text="${shopRegistration.shopAddress}"></span></p>
+            <p><span class="info-label">Lĩnh vực:</span> <span th:text="${shopRegistration.businessType}"></span></p>
+        </div>
+
+        <form th:action="@{/shop-register/finish}" method="post">
+            <div class="btn-group">
+                <a th:href="@{/shop-register/step2}" class="btn-back">← Quay lại sửa</a>
+                <button type="submit">Hoàn tất đăng ký ✓</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

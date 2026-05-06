@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>RikkeiMall - Danh sách sản phẩm</title>
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #f4f7f6; padding: 20px; transition: 0.3s; color: #2c3e50; }
+        body.dark { background: #1a1a1a; color: #f4f7f6; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: 0.3s; }
+        body.dark .container { background: #2d2d2d; border-color: #444; }
+        h1 { color: #2c3e50; text-align: center; transition: 0.3s; }
+        body.dark h1 { color: #3498db; }
+        .product-list { display: flex; flex-direction: column; gap: 15px; }
+        .product-item { display: flex; justify-content: space-between; align-items: center; padding: 15px; border: 1px solid #eee; border-radius: 8px; }
+        body.dark .product-item { border-color: #444; }
+        .product-info { flex: 1; }
+        .product-name { font-weight: bold; font-size: 1.1em; }
+        .product-price { color: #e74c3c; font-weight: bold; }
+        button { background: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #2980b9; }
+        .theme-switcher { text-align: right; margin-bottom: 20px; }
+    </style>
+</head>
+<body th:class="${theme}">
+    <div class="container">
+        <div class="theme-switcher">
+            <form th:action="@{/change-theme}" method="post" style="display: inline;">
+                <input type="hidden" name="theme" th:value="${theme == 'light' ? 'dark' : 'light'}" />
+                <button type="submit" th:text="${theme == 'light' ? '🌙 Chế độ tối' : '☀️ Chế độ sáng'}" style="background: #34495e;"></button>
+            </form>
+        </div>
+        <h2 th:text="${welcomeMessage}" style="color: #3498db; text-align: center;">Lời chào</h2>
+        <h1>RikkeiMall - Shop Online</h1>
+        <div class="product-list">
+            <div th:each="product : ${products}" class="product-item">
+                <div class="product-info">
+                    <div class="product-name" th:text="${product.name}">Tên sản phẩm</div>
+                    <div class="product-price" th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">Giá</div>
+                </div>
+                <form th:action="@{/add-to-cart}" method="post">
+                    <input type="hidden" name="productId" th:value="${product.id}" />
+                    <button type="submit">Thêm vào giỏ</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng ký thành công</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f7f6; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .success-card { text-align: center; background: white; padding: 50px; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .icon { font-size: 50px; color: #27ae60; margin-bottom: 20px; }
+        h1 { color: #2c3e50; }
+        .btn-home { display: inline-block; margin-top: 30px; background: #3498db; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="success-card">
+        <div class="icon">🎉</div>
+        <h1 th:text="${message}">Đăng ký thành công!</h1>
+        <p>Cảm ơn bạn đã trở thành đối tác của RikkeiMall.</p>
+        <a th:href="@{/}" class="btn-home">Quay về trang chủ</a>
+    </div>
+</body>
+</html>
